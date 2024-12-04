@@ -1,18 +1,17 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\ProductController;
-
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CustomersReportController;
 use App\Http\Controllers\hiController;
-
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\InvoicesDetailController;
+use App\Http\Controllers\InvoicesReportController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SectionController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
 
 /*
@@ -33,8 +32,12 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('invoices_report', [InvoicesReportController::class, 'index']);
+Route::post('Search_invoices', [InvoicesReportController::class, 'Search_invoices'])->name('Search_invoices');
+Route::get('customers_report', [CustomersReportController::class, 'index'])->name("customers_report");
+Route::post('Search_customers', [CustomersReportController::class, 'Search_customers']);
 
-Route::group(['middleware' => ['auth']], function() {
+Route::group(['middleware' => ['auth']], function () {
     Route::resource('roles', RoleController::class);
     Route::resource('users', UserController::class);
 });
@@ -58,5 +61,14 @@ Route::get('download/{invoice_number}/{file_name}', [InvoicesDetailController::c
 Route::get('View_file/{invoice_number}/{file_name}', [InvoicesDetailController::class, 'open_file']);
 Route::post('delete_file', [InvoicesDetailController::class, 'destroy'])->name('delete_file');
 Route::resource('/invoicesdetails', InvoicesDetailController::class);
+
+Route::get('MarkAsRead_all', [InvoiceController::class, 'MarkAsRead_all'])->name('MarkAsRead_all');
+
+//Route::get('unreadNotifications_count', [InvoiceController::class, 'unreadNotifications_count'])->name('unreadNotifications_count');
+//
+//Route::get('unreadNotifications', [InvoiceController::class, 'unreadNotifications'])->name('unreadNotifications');
+
+
 Route::get('/{page}', [AdminController::class, 'index']);
 Route::resource('/hi', hiController::class);
+
